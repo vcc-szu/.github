@@ -12,4 +12,5 @@ The Visual Computing Center (VCC) was founded from scratch in early 2016 by Prof
 <img src="https://vcc.tech/image/qrcode1.png" width="20%"/> QRCode for Wechat
 
 Awesome Page https://vcc-szu.github.io
+
 Home Page https://vcc.tech
