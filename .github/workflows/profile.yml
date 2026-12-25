@@ -1,0 +1,42 @@
+name: Update organization profile
+on:
+  push:
+    branches: [main]
+    paths:
+      - "profile/README_HANDCRAFT.md"
+      - "scripts/**"
+      - ".github/workflows/profile.yml"
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: profile
+  cancel-in-progress: true
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vcc-szu/vcc-szu.github.io
+          path: awesome
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate organization profile README
+        run: node scripts/generate-profile-readme.mjs
+        env:
+          AWESOME_ROOT: ${{ github.workspace }}/awesome
+      - name: Commit updated profile README
+        shell: bash
+        run: |
+          if ! git diff --quiet -- profile/README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add profile/README.md
+            git commit -m "docs: refresh organization profile"
+            git push origin HEAD:main
+          fi
